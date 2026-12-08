@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "347655041152",
+    "project_id": "sanaa-project-11258",
+    "storage_bucket": "sanaa-project-11258.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:347655041152:android:9368033cdda826151e3665",
+        "android_client_info": {
+          "package_name": "com.example.san_aa"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDfPY8WrN9VFLmiI3QEFxoPjHI-zH3qt9k"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
