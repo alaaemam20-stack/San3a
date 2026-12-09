@@ -1,0 +1,1731 @@
+{
+  "categories": [
+    {
+      "id": "1",
+      "name": "سباكة",
+      "icon": "wrench",
+      "isActive": true,
+      "displayOrder": 1
+    },
+    {
+      "id": "2",
+      "name": "كهرباء",
+      "icon": "zap",
+      "isActive": true,
+      "displayOrder": 2
+    },
+    {
+      "id": "3",
+      "name": "نقاشة",
+      "icon": "paint-roller",
+      "isActive": true,
+      "displayOrder": 3
+    },
+    {
+      "id": "4",
+      "name": "نجارة",
+      "icon": "hammer",
+      "isActive": true,
+      "displayOrder": 4
+    }
+  ],
+  "workers": [
+    {
+      "id": "1",
+      "name": "أحمد محمد",
+      "avatar": "assets/images/workers/worker_2.jpg",
+      "job": "سباك",
+      "address": "مدينة نصر، القاهرة",
+      "rate": 4.8,
+      "mission": "إصلاح تسربات المياه وتركيب وصيانة الصنابير",
+      "price": 200,
+      "categoryId": 1,
+      "reviewsCount": 0,
+      "completedJobsCount": 0,
+      "isVerified": false
+    },
+    {
+      "id": "2",
+      "name": "محمد علي",
+      "avatar": "assets/images/workers/worker_3.png",
+      "job": "كهربائي",
+      "address": "المعادي، القاهرة",
+      "rate": 4.7,
+      "mission": "إصلاح الأعطال الكهربائية وتركيب الإضاءة",
+      "price": 250,
+      "categoryId": 2,
+      "reviewsCount": 0,
+      "completedJobsCount": 0,
+      "isVerified": false
+    },
+    {
+      "id": "3",
+      "name": "محمود حسن",
+      "avatar": "assets/images/workers/worker_4.png",
+      "job": "نجار",
+      "address": "فيصل، الجيزة",
+      "rate": 4.5,
+      "mission": "تصليح الأبواب والأثاث وتركيب المطابخ",
+      "price": 300,
+      "categoryId": 4,
+      "reviewsCount": 0,
+      "completedJobsCount": 0,
+      "isVerified": false
+    },
+    {
+      "id": "4",
+      "name": "كريم إبراهيم",
+      "avatar": "assets/images/workers/worker_1.jpg",
+      "job": "فني تكييف",
+      "address": "الهرم، الجيزة",
+      "rate": 4.9,
+      "mission": "صيانة وتنظيف وتركيب أجهزة التكييف",
+      "price": 400,
+      "categoryId": null,
+      "reviewsCount": 0,
+      "completedJobsCount": 0,
+      "isVerified": false
+    },
+    {
+      "id": "5",
+      "name": "يوسف أحمد",
+      "avatar": "assets/images/workers/worker_2.jpg",
+      "job": "نقاش",
+      "address": "شبرا، القاهرة",
+      "rate": 4.6,
+      "mission": "دهان الحوائط وتجديد الشقق",
+      "price": 350,
+      "categoryId": 3,
+      "reviewsCount": 0,
+      "completedJobsCount": 0,
+      "isVerified": false
+    },
+    {
+      "id": "6",
+      "name": "مصطفى خالد",
+      "avatar": "assets/images/workers/worker_1.jpg",
+      "job": "فني أجهزة منزلية",
+      "address": "العجمي، الإسكندرية",
+      "rate": 4.4,
+      "mission": "صيانة الغسالات والثلاجات والأجهزة المنزلية",
+      "price": 300,
+      "categoryId": null,
+      "reviewsCount": 0,
+      "completedJobsCount": 0,
+      "isVerified": false
+    },
+    {
+      "id": "7",
+      "name": "عمر محمود",
+      "avatar": "assets/images/workers/worker_4.png",
+      "job": "حداد",
+      "address": "طنطا، الغربية",
+      "rate": 4.7,
+      "mission": "تصنيع وتركيب الأبواب والشبابيك المعدنية",
+      "price": 450,
+      "categoryId": null,
+      "reviewsCount": 0,
+      "completedJobsCount": 0,
+      "isVerified": false
+    },
+    {
+      "id": "8",
+      "name": "إبراهيم سمير",
+      "avatar": "assets/images/workers/worker_4.png",
+      "job": "فني سيراميك",
+      "address": "بنها، القليوبية",
+      "rate": 4.8,
+      "mission": "تركيب السيراميك وإصلاح الأرضيات",
+      "price": 500,
+      "categoryId": null,
+      "reviewsCount": 0,
+      "completedJobsCount": 0,
+      "isVerified": false
+    },
+    {
+      "id": "9",
+      "name": "حسام عادل",
+      "avatar": "assets/images/workers/worker_2.jpg",
+      "job": "فني زجاج",
+      "address": "المنصورة، الدقهلية",
+      "rate": 4.3,
+      "mission": "تركيب وصيانة الزجاج والمرايا",
+      "price": 220,
+      "categoryId": null,
+      "reviewsCount": 0,
+      "completedJobsCount": 0,
+      "isVerified": false
+    },
+    {
+      "id": "10",
+      "name": "طارق سعيد",
+      "avatar": "assets/images/workers/worker_3.png",
+      "job": "فني ألوميتال",
+      "address": "الزقازيق، الشرقية",
+      "rate": 4.6,
+      "mission": "تصنيع وصيانة المطابخ والشبابيك الألوميتال",
+      "price": 380,
+      "categoryId": null,
+      "reviewsCount": 0,
+      "completedJobsCount": 0,
+      "isVerified": false
+    },
+    {
+      "id": "11",
+      "name": "أشرف فتحي",
+      "avatar": "assets/images/workers/worker_1.jpg",
+      "job": "سباك",
+      "address": "المقطم، القاهرة",
+      "rate": 4.5,
+      "mission": "تركيب سخانات المياه وإصلاح مواسير الصرف",
+      "price": 280,
+      "categoryId": 1,
+      "reviewsCount": 0,
+      "completedJobsCount": 0,
+      "isVerified": false
+    },
+    {
+      "id": "12",
+      "name": "شريف مصطفى",
+      "avatar": "assets/images/workers/worker_1.jpg",
+      "job": "كهربائي",
+      "address": "العاشر من رمضان، الشرقية",
+      "rate": 4.9,
+      "mission": "تأسيس الكهرباء وتركيب لوحات التوزيع",
+      "price": 350,
+      "categoryId": 2,
+      "reviewsCount": 0,
+      "completedJobsCount": 0,
+      "isVerified": false
+    },
+    {
+      "id": "13",
+      "name": "رامي جمال",
+      "avatar": "assets/images/workers/worker_4.png",
+      "job": "نجار",
+      "address": "العبور، القليوبية",
+      "rate": 4.6,
+      "mission": "تصميم وتركيب غرف النوم والأثاث",
+      "price": 450,
+      "categoryId": 4,
+      "reviewsCount": 0,
+      "completedJobsCount": 0,
+      "isVerified": false
+    },
+    {
+      "id": "14",
+      "name": "وليد سامح",
+      "avatar": "assets/images/workers/worker_2.jpg",
+      "job": "فني تكييف",
+      "address": "سيدي جابر، الإسكندرية",
+      "rate": 4.8,
+      "mission": "شحن الفريون وتنظيف وصيانة التكييف",
+      "price": 500,
+      "categoryId": null,
+      "reviewsCount": 0,
+      "completedJobsCount": 0,
+      "isVerified": false
+    },
+    {
+      "id": "15",
+      "name": "عمرو نبيل",
+      "avatar": "assets/images/workers/worker_1.jpg",
+      "job": "نقاش",
+      "address": "المنيب، الجيزة",
+      "rate": 4.4,
+      "mission": "دهان الشقق وتركيب ورق الحائط",
+      "price": 320,
+      "categoryId": 3,
+      "reviewsCount": 0,
+      "completedJobsCount": 0,
+      "isVerified": false
+    },
+    {
+      "id": "16",
+      "name": "فادي عاطف",
+      "avatar": "assets/images/workers/worker_3.png",
+      "job": "فني أجهزة منزلية",
+      "address": "المحلة الكبرى، الغربية",
+      "rate": 4.7,
+      "mission": "إصلاح أعطال الغسالات والثلاجات",
+      "price": 380,
+      "categoryId": null,
+      "reviewsCount": 0,
+      "completedJobsCount": 0,
+      "isVerified": false
+    },
+    {
+      "id": "17",
+      "name": "سامي عبد الله",
+      "avatar": "assets/images/workers/worker_4.png",
+      "job": "فني سيراميك",
+      "address": "دمنهور، البحيرة",
+      "rate": 4.9,
+      "mission": "تركيب سيراميك الحمامات والمطابخ",
+      "price": 550,
+      "categoryId": null,
+      "reviewsCount": 0,
+      "completedJobsCount": 0,
+      "isVerified": false
+    },
+    {
+      "id": "18",
+      "name": "ماجد ربيع",
+      "avatar": "assets/images/workers/worker_3.png",
+      "job": "حداد",
+      "address": "الفيوم، الفيوم",
+      "rate": 4.3,
+      "mission": "تصنيع وتركيب البوابات والأسوار الحديدية",
+      "price": 600,
+      "categoryId": null,
+      "reviewsCount": 0,
+      "completedJobsCount": 0,
+      "isVerified": false
+    },
+    {
+      "id": "19",
+      "name": "باسم عادل",
+      "avatar": "assets/images/workers/worker_1.jpg",
+      "job": "فني زجاج",
+      "address": "كفر الشيخ، كفر الشيخ",
+      "rate": 4.6,
+      "mission": "تركيب واجهات زجاجية وإصلاح النوافذ",
+      "price": 300,
+      "categoryId": null,
+      "reviewsCount": 0,
+      "completedJobsCount": 0,
+      "isVerified": false
+    },
+    {
+      "id": "20",
+      "name": "نبيل حمدي",
+      "avatar": "assets/images/workers/worker_1.jpg",
+      "job": "فني ألوميتال",
+      "address": "بني سويف، بني سويف",
+      "rate": 4.8,
+      "mission": "تركيب وصيانة أبواب وشبابيك الألوميتال",
+      "price": 420,
+      "categoryId": null,
+      "reviewsCount": 0,
+      "completedJobsCount": 0,
+      "isVerified": false
+    },
+    {
+      "id": "21",
+      "name": "زياد محمود",
+      "avatar": "assets/images/workers/worker_3.png",
+      "job": "فني تكييف",
+      "address": "سموحة، الإسكندرية",
+      "rate": 4.9,
+      "mission": "صيانة التكييفات وفحص وحدات التبريد",
+      "price": 450,
+      "categoryId": null,
+      "reviewsCount": 0,
+      "completedJobsCount": 0,
+      "isVerified": false
+    },
+    {
+      "id": "22",
+      "name": "حسام فتحي",
+      "avatar": "assets/images/workers/worker_3.png",
+      "job": "نقاش",
+      "address": "الهرم، الجيزة",
+      "rate": 4.5,
+      "mission": "دهان الحوائط والأسقف ومعالجة التشققات",
+      "price": 350,
+      "categoryId": 3,
+      "reviewsCount": 0,
+      "completedJobsCount": 0,
+      "isVerified": false
+    },
+    {
+      "id": "23",
+      "name": "شادي إبراهيم",
+      "avatar": "assets/images/workers/worker_4.png",
+      "job": "فني أجهزة منزلية",
+      "address": "المنشية، الإسكندرية",
+      "rate": 4.7,
+      "mission": "صيانة الأفران والبوتاجازات والغسالات",
+      "price": 320,
+      "categoryId": null,
+      "reviewsCount": 0,
+      "completedJobsCount": 0,
+      "isVerified": false
+    },
+    {
+      "id": "24",
+      "name": "أدهم مصطفى",
+      "avatar": "assets/images/workers/worker_2.jpg",
+      "job": "حداد",
+      "address": "بنها، القليوبية",
+      "rate": 4.4,
+      "mission": "لحام المعادن وإصلاح الأبواب الحديدية",
+      "price": 400,
+      "categoryId": null,
+      "reviewsCount": 0,
+      "completedJobsCount": 0,
+      "isVerified": false
+    },
+    {
+      "id": "25",
+      "name": "رامز خالد",
+      "avatar": "assets/images/workers/worker_4.png",
+      "job": "فني سيراميك",
+      "address": "المنصورة، الدقهلية",
+      "rate": 4.8,
+      "mission": "تركيب البلاط وإصلاح فواصل السيراميك",
+      "price": 480,
+      "categoryId": null,
+      "reviewsCount": 0,
+      "completedJobsCount": 0,
+      "isVerified": false
+    },
+    {
+      "id": "26",
+      "name": "معتز سامح",
+      "avatar": "assets/images/workers/worker_3.png",
+      "job": "فني زجاج",
+      "address": "المعادي، القاهرة",
+      "rate": 4.6,
+      "mission": "تركيب المرايا والزجاج للأبواب والنوافذ",
+      "price": 280,
+      "categoryId": null,
+      "reviewsCount": 0,
+      "completedJobsCount": 0,
+      "isVerified": false
+    },
+    {
+      "id": "27",
+      "name": "أيمن جلال",
+      "avatar": "assets/images/workers/worker_1.jpg",
+      "job": "فني ألوميتال",
+      "address": "شبرا الخيمة، القليوبية",
+      "rate": 4.7,
+      "mission": "إصلاح مفصلات الشبابيك وتركيب الألوميتال",
+      "price": 390,
+      "categoryId": null,
+      "reviewsCount": 0,
+      "completedJobsCount": 0,
+      "isVerified": false
+    },
+    {
+      "id": "28",
+      "name": "رامي نبيل",
+      "avatar": "assets/images/workers/worker_1.jpg",
+      "job": "سباك",
+      "address": "العباسية، القاهرة",
+      "rate": 4.9,
+      "mission": "تركيب الأدوات الصحية وصيانة الحمامات",
+      "price": 300,
+      "categoryId": 1,
+      "reviewsCount": 0,
+      "completedJobsCount": 0,
+      "isVerified": false
+    },
+    {
+      "id": "29",
+      "name": "فارس عادل",
+      "avatar": "assets/images/workers/worker_2.jpg",
+      "job": "كهربائي",
+      "address": "الدقي، الجيزة",
+      "rate": 4.5,
+      "mission": "إصلاح قواطع الكهرباء وتمديد الأسلاك",
+      "price": 270,
+      "categoryId": 2,
+      "reviewsCount": 0,
+      "completedJobsCount": 0,
+      "isVerified": false
+    },
+    {
+      "id": "30",
+      "name": "سيف محمد",
+      "avatar": "assets/images/workers/worker_2.jpg",
+      "job": "نجار",
+      "address": "الزقازيق، الشرقية",
+      "rate": 4.8,
+      "mission": "تصليح الدواليب وتركيب الأبواب الخشبية",
+      "price": 360,
+      "categoryId": 4,
+      "reviewsCount": 0,
+      "completedJobsCount": 0,
+      "isVerified": false
+    },
+    {
+      "id": "31",
+      "name": "بدر حسن",
+      "avatar": "assets/images/workers/worker_4.png",
+      "job": "فني تكييف",
+      "address": "مدينة الشروق، القاهرة",
+      "rate": 4.6,
+      "mission": "تنظيف فلاتر التكييف وصيانة الوحدات",
+      "price": 380,
+      "categoryId": null,
+      "reviewsCount": 0,
+      "completedJobsCount": 0,
+      "isVerified": false
+    },
+    {
+      "id": "32",
+      "name": "كامل يوسف",
+      "avatar": "assets/images/workers/worker_2.jpg",
+      "job": "نقاش",
+      "address": "العمرانية، الجيزة",
+      "rate": 4.7,
+      "mission": "تجديد دهانات الشقق وتشطيب الحوائط",
+      "price": 420,
+      "categoryId": 3,
+      "reviewsCount": 0,
+      "completedJobsCount": 0,
+      "isVerified": false
+    },
+    {
+      "id": "33",
+      "name": "مينا عادل",
+      "avatar": "assets/images/workers/worker_4.png",
+      "job": "فني أجهزة منزلية",
+      "address": "بورسعيد، بورسعيد",
+      "rate": 4.5,
+      "mission": "فحص وإصلاح الثلاجات وأجهزة المطبخ",
+      "price": 350,
+      "categoryId": null,
+      "reviewsCount": 0,
+      "completedJobsCount": 0,
+      "isVerified": false
+    },
+    {
+      "id": "34",
+      "name": "عبد الرحمن سمير",
+      "avatar": "assets/images/workers/worker_3.png",
+      "job": "حداد",
+      "address": "الفيوم، الفيوم",
+      "rate": 4.8,
+      "mission": "تصنيع وتركيب السلالم والهياكل المعدنية",
+      "price": 520,
+      "categoryId": null,
+      "reviewsCount": 0,
+      "completedJobsCount": 0,
+      "isVerified": false
+    },
+    {
+      "id": "35",
+      "name": "ماهر أحمد",
+      "avatar": "assets/images/workers/worker_4.png",
+      "job": "فني زجاج",
+      "address": "الإسماعيلية، الإسماعيلية",
+      "rate": 4.4,
+      "mission": "استبدال الزجاج المكسور وتركيب المرايا",
+      "price": 260,
+      "categoryId": null,
+      "reviewsCount": 0,
+      "completedJobsCount": 0,
+      "isVerified": false
+    },
+    {
+      "id": "36",
+      "name": "علي رجب",
+      "avatar": "assets/images/workers/worker_3.png",
+      "job": "فني سيراميك",
+      "address": "طنطا، الغربية",
+      "rate": 4.6,
+      "mission": "تركيب سيراميك الأرضيات والحوائط",
+      "price": 450,
+      "categoryId": null,
+      "reviewsCount": 0,
+      "completedJobsCount": 0,
+      "isVerified": false
+    },
+    {
+      "id": "37",
+      "name": "رائد محمود",
+      "avatar": "assets/images/workers/worker_2.jpg",
+      "job": "فني ألوميتال",
+      "address": "مدينة العبور، القليوبية",
+      "rate": 4.9,
+      "mission": "تصنيع وتركيب المطابخ والشبابيك",
+      "price": 500,
+      "categoryId": null,
+      "reviewsCount": 0,
+      "completedJobsCount": 0,
+      "isVerified": false
+    },
+    {
+      "id": "38",
+      "name": "زياد أشرف",
+      "avatar": "assets/images/workers/worker_1.jpg",
+      "job": "سباك",
+      "address": "الرحاب، القاهرة",
+      "rate": 4.8,
+      "mission": "تركيب وصيانة سخانات المياه وإصلاح تسربات المواسير",
+      "price": 320,
+      "categoryId": 1,
+      "reviewsCount": 0,
+      "completedJobsCount": 0,
+      "isVerified": false
+    },
+    {
+      "id": "39",
+      "name": "حازم إبراهيم",
+      "avatar": "assets/images/workers/worker_2.jpg",
+      "job": "كهربائي",
+      "address": "المنوفية، شبين الكوم",
+      "rate": 4.6,
+      "mission": "تركيب وحدات الإضاءة وإصلاح الأعطال الكهربائية",
+      "price": 280,
+      "categoryId": 2,
+      "reviewsCount": 0,
+      "completedJobsCount": 0,
+      "isVerified": false
+    },
+    {
+      "id": "40",
+      "name": "شادي محمود",
+      "avatar": "assets/images/workers/worker_3.png",
+      "job": "نجار",
+      "address": "المقطم، القاهرة",
+      "rate": 4.9,
+      "mission": "تصليح الأثاث وتركيب المطابخ والأبواب الخشبية",
+      "price": 400,
+      "categoryId": 4,
+      "reviewsCount": 0,
+      "completedJobsCount": 0,
+      "isVerified": false
+    }
+  ],
+  "services": [
+    {
+      "id": "1",
+      "categoryId": 1,
+      "name": "خدمة السباكة",
+      "tagline": "سباكة بيتك في إيد أمينة",
+      "description": "من إصلاح تسريب بسيط لتغيير المواسير وتركيب الأدوات الصحية، اختار السباك المناسب لصيانة سباكة بيتك وإصلاح الأعطال.",
+      "costNote": "التكلفة بتتحدد حسب نوع العطل والخامات المطلوبة.",
+      "heroImage": "",
+      "includedServices": [
+        {
+          "id": "1",
+          "name": "إصلاح التسريبات",
+          "description": "كشف وإصلاح تسريبات المياه في المواسير والصنابير",
+          "displayOrder": 1
+        },
+        {
+          "id": "2",
+          "name": "تركيب وصيانة الصنابير",
+          "description": "تركيب واستبدال الخلاطات والصنابير",
+          "displayOrder": 2
+        },
+        {
+          "id": "3",
+          "name": "تركيب الأدوات الصحية",
+          "description": "تركيب وصيانة الأحواض والمراحيض والدشات",
+          "displayOrder": 3
+        },
+        {
+          "id": "4",
+          "name": "تسليك مواسير الصرف",
+          "description": "تسليك وإصلاح مواسير الصرف والبالوعات",
+          "displayOrder": 4
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "categoryId": 2,
+      "name": "خدمة الكهرباء",
+      "tagline": "نور بيتك.. وسيب الأمان علينا",
+      "description": "من عطل بسيط لتأسيس كهرباء بيتك بالكامل، اختار الكهربائي المناسب للتركيب والصيانة وفحص الأعطال، واتفق معاه على التفاصيل والتكلفة قبل بداية الشغل.",
+      "costNote": "التكلفة بتتحدد حسب نوع العطل والخامات المطلوبة.",
+      "heroImage": "",
+      "includedServices": [
+        {
+          "id": "1",
+          "name": "المفاتيح والبرايز",
+          "description": "تركيب وتغيير وإصلاح التوصيلات",
+          "displayOrder": 1
+        },
+        {
+          "id": "2",
+          "name": "تأسيس الكهرباء",
+          "description": "تمديد أسلاك ونقط كهرباء جديدة",
+          "displayOrder": 2
+        },
+        {
+          "id": "3",
+          "name": "لوحات التوزيع",
+          "description": "تركيب وصيانة القواطع والفيوزات",
+          "displayOrder": 3
+        },
+        {
+          "id": "4",
+          "name": "الإضاءة والنجف",
+          "description": "تركيب وصيانة وحدات الإضاءة",
+          "displayOrder": 4
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "categoryId": 3,
+      "name": "خدمة النقاشة",
+      "tagline": "جدّد شكل بيتك ولمسته",
+      "description": "من تجهيز الحوائط ومعالجة الشروخ لحد اختيار الألوان وتنفيذ الدهانات، اختار النقاش المناسب لتجديد شكل بيتك.",
+      "costNote": "التكلفة بتتحدد حسب مساحة المكان وحالة الحوائط ونوع الدهانات المطلوبة.",
+      "heroImage": "",
+      "includedServices": [
+        {
+          "id": "1",
+          "name": "دهان الحوائط والأسقف",
+          "description": "دهان وتجديد الحوائط والأسقف بالألوان المطلوبة",
+          "displayOrder": 1
+        },
+        {
+          "id": "2",
+          "name": "معالجة الشروخ والتشققات",
+          "description": "تنظيف ومعالجة الشروخ قبل الدهان",
+          "displayOrder": 2
+        },
+        {
+          "id": "3",
+          "name": "تركيب ورق الحائط",
+          "description": "تركيب ورق الحائط وتجديد الديكورات",
+          "displayOrder": 3
+        },
+        {
+          "id": "4",
+          "name": "تجديد دهانات الشقق",
+          "description": "تجديد دهانات الشقة بالكامل وتسليمها جاهزة",
+          "displayOrder": 4
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "categoryId": 4,
+      "name": "خدمة النجارة",
+      "tagline": "كل تفصيلة خشب في بيتك تفرق",
+      "description": "من تصليح الأبواب والشبابيك لتركيب وصيانة الأثاث، اختار النجار المناسب لاحتياجات بيتك وإصلاحاتك المنزلية.",
+      "costNote": "التكلفة بتتحدد حسب نوع الشغل والخامات وقطع الغيار المطلوبة.",
+      "heroImage": "",
+      "includedServices": [
+        {
+          "id": "1",
+          "name": "تصليح الأبواب والشبابيك",
+          "description": "إصلاح وضبط الأبواب والشبابيك الخشبية",
+          "displayOrder": 1
+        },
+        {
+          "id": "2",
+          "name": "تركيب الأثاث",
+          "description": "تركيب وتجميع الأثاث وغرف النوم",
+          "displayOrder": 2
+        },
+        {
+          "id": "3",
+          "name": "تركيب المطابخ",
+          "description": "تركيب وصيانة المطابخ الخشبية",
+          "displayOrder": 3
+        },
+        {
+          "id": "4",
+          "name": "تصليح الأثاث",
+          "description": "إصلاح الدواليب والطاولات والأثاث الخشبي",
+          "displayOrder": 4
+        }
+      ]
+    }
+  ],
+  "availability": [
+    {
+      "id": "1",
+      "workerId": 1,
+      "workingDays": [
+        6,
+        7,
+        1,
+        2,
+        3,
+        4
+      ],
+      "dayOff": 5,
+      "timeSlots": [
+        "09:00 ص",
+        "11:00 ص",
+        "01:00 م",
+        "03:00 م",
+        "05:00 م",
+        "07:00 م"
+      ],
+      "isAvailable": true
+    },
+    {
+      "id": "2",
+      "workerId": 2,
+      "workingDays": [
+        6,
+        7,
+        1,
+        2,
+        3,
+        4
+      ],
+      "dayOff": 5,
+      "timeSlots": [
+        "09:00 ص",
+        "11:00 ص",
+        "01:00 م",
+        "03:00 م",
+        "05:00 م",
+        "07:00 م"
+      ],
+      "isAvailable": true
+    },
+    {
+      "id": "3",
+      "workerId": 3,
+      "workingDays": [
+        6,
+        7,
+        1,
+        2,
+        3,
+        4
+      ],
+      "dayOff": 5,
+      "timeSlots": [
+        "09:00 ص",
+        "11:00 ص",
+        "01:00 م",
+        "03:00 م",
+        "05:00 م",
+        "07:00 م"
+      ],
+      "isAvailable": true
+    },
+    {
+      "id": "4",
+      "workerId": 4,
+      "workingDays": [
+        6,
+        7,
+        1,
+        2,
+        3,
+        4
+      ],
+      "dayOff": 5,
+      "timeSlots": [
+        "09:00 ص",
+        "11:00 ص",
+        "01:00 م",
+        "03:00 م",
+        "05:00 م",
+        "07:00 م"
+      ],
+      "isAvailable": true
+    },
+    {
+      "id": "5",
+      "workerId": 5,
+      "workingDays": [
+        6,
+        7,
+        1,
+        2,
+        3,
+        4
+      ],
+      "dayOff": 5,
+      "timeSlots": [
+        "09:00 ص",
+        "11:00 ص",
+        "01:00 م",
+        "03:00 م",
+        "05:00 م",
+        "07:00 م"
+      ],
+      "isAvailable": true
+    },
+    {
+      "id": "6",
+      "workerId": 6,
+      "workingDays": [
+        6,
+        7,
+        1,
+        2,
+        3,
+        4
+      ],
+      "dayOff": 5,
+      "timeSlots": [
+        "09:00 ص",
+        "11:00 ص",
+        "01:00 م",
+        "03:00 م",
+        "05:00 م",
+        "07:00 م"
+      ],
+      "isAvailable": true
+    },
+    {
+      "id": "7",
+      "workerId": 7,
+      "workingDays": [
+        6,
+        7,
+        1,
+        2,
+        3,
+        4
+      ],
+      "dayOff": 5,
+      "timeSlots": [
+        "09:00 ص",
+        "11:00 ص",
+        "01:00 م",
+        "03:00 م",
+        "05:00 م",
+        "07:00 م"
+      ],
+      "isAvailable": true
+    },
+    {
+      "id": "8",
+      "workerId": 8,
+      "workingDays": [
+        6,
+        7,
+        1,
+        2,
+        3,
+        4
+      ],
+      "dayOff": 5,
+      "timeSlots": [
+        "09:00 ص",
+        "11:00 ص",
+        "01:00 م",
+        "03:00 م",
+        "05:00 م",
+        "07:00 م"
+      ],
+      "isAvailable": true
+    },
+    {
+      "id": "9",
+      "workerId": 9,
+      "workingDays": [
+        6,
+        7,
+        1,
+        2,
+        3,
+        4
+      ],
+      "dayOff": 5,
+      "timeSlots": [
+        "09:00 ص",
+        "11:00 ص",
+        "01:00 م",
+        "03:00 م",
+        "05:00 م",
+        "07:00 م"
+      ],
+      "isAvailable": true
+    },
+    {
+      "id": "10",
+      "workerId": 10,
+      "workingDays": [
+        6,
+        7,
+        1,
+        2,
+        3,
+        4
+      ],
+      "dayOff": 5,
+      "timeSlots": [
+        "09:00 ص",
+        "11:00 ص",
+        "01:00 م",
+        "03:00 م",
+        "05:00 م",
+        "07:00 م"
+      ],
+      "isAvailable": true
+    },
+    {
+      "id": "11",
+      "workerId": 11,
+      "workingDays": [
+        6,
+        7,
+        1,
+        2,
+        3,
+        4
+      ],
+      "dayOff": 5,
+      "timeSlots": [
+        "09:00 ص",
+        "11:00 ص",
+        "01:00 م",
+        "03:00 م",
+        "05:00 م",
+        "07:00 م"
+      ],
+      "isAvailable": true
+    },
+    {
+      "id": "12",
+      "workerId": 12,
+      "workingDays": [
+        6,
+        7,
+        1,
+        2,
+        3,
+        4
+      ],
+      "dayOff": 5,
+      "timeSlots": [
+        "09:00 ص",
+        "11:00 ص",
+        "01:00 م",
+        "03:00 م",
+        "05:00 م",
+        "07:00 م"
+      ],
+      "isAvailable": true
+    },
+    {
+      "id": "13",
+      "workerId": 13,
+      "workingDays": [
+        6,
+        7,
+        1,
+        2,
+        3,
+        4
+      ],
+      "dayOff": 5,
+      "timeSlots": [
+        "09:00 ص",
+        "11:00 ص",
+        "01:00 م",
+        "03:00 م",
+        "05:00 م",
+        "07:00 م"
+      ],
+      "isAvailable": true
+    },
+    {
+      "id": "14",
+      "workerId": 14,
+      "workingDays": [
+        6,
+        7,
+        1,
+        2,
+        3,
+        4
+      ],
+      "dayOff": 5,
+      "timeSlots": [
+        "09:00 ص",
+        "11:00 ص",
+        "01:00 م",
+        "03:00 م",
+        "05:00 م",
+        "07:00 م"
+      ],
+      "isAvailable": true
+    },
+    {
+      "id": "15",
+      "workerId": 15,
+      "workingDays": [
+        6,
+        7,
+        1,
+        2,
+        3,
+        4
+      ],
+      "dayOff": 5,
+      "timeSlots": [
+        "09:00 ص",
+        "11:00 ص",
+        "01:00 م",
+        "03:00 م",
+        "05:00 م",
+        "07:00 م"
+      ],
+      "isAvailable": true
+    },
+    {
+      "id": "16",
+      "workerId": 16,
+      "workingDays": [
+        6,
+        7,
+        1,
+        2,
+        3,
+        4
+      ],
+      "dayOff": 5,
+      "timeSlots": [
+        "09:00 ص",
+        "11:00 ص",
+        "01:00 م",
+        "03:00 م",
+        "05:00 م",
+        "07:00 م"
+      ],
+      "isAvailable": true
+    },
+    {
+      "id": "17",
+      "workerId": 17,
+      "workingDays": [
+        6,
+        7,
+        1,
+        2,
+        3,
+        4
+      ],
+      "dayOff": 5,
+      "timeSlots": [
+        "09:00 ص",
+        "11:00 ص",
+        "01:00 م",
+        "03:00 م",
+        "05:00 م",
+        "07:00 م"
+      ],
+      "isAvailable": true
+    },
+    {
+      "id": "18",
+      "workerId": 18,
+      "workingDays": [
+        6,
+        7,
+        1,
+        2,
+        3,
+        4
+      ],
+      "dayOff": 5,
+      "timeSlots": [
+        "09:00 ص",
+        "11:00 ص",
+        "01:00 م",
+        "03:00 م",
+        "05:00 م",
+        "07:00 م"
+      ],
+      "isAvailable": true
+    },
+    {
+      "id": "19",
+      "workerId": 19,
+      "workingDays": [
+        6,
+        7,
+        1,
+        2,
+        3,
+        4
+      ],
+      "dayOff": 5,
+      "timeSlots": [
+        "09:00 ص",
+        "11:00 ص",
+        "01:00 م",
+        "03:00 م",
+        "05:00 م",
+        "07:00 م"
+      ],
+      "isAvailable": true
+    },
+    {
+      "id": "20",
+      "workerId": 20,
+      "workingDays": [
+        6,
+        7,
+        1,
+        2,
+        3,
+        4
+      ],
+      "dayOff": 5,
+      "timeSlots": [
+        "09:00 ص",
+        "11:00 ص",
+        "01:00 م",
+        "03:00 م",
+        "05:00 م",
+        "07:00 م"
+      ],
+      "isAvailable": true
+    },
+    {
+      "id": "21",
+      "workerId": 21,
+      "workingDays": [
+        6,
+        7,
+        1,
+        2,
+        3,
+        4
+      ],
+      "dayOff": 5,
+      "timeSlots": [
+        "09:00 ص",
+        "11:00 ص",
+        "01:00 م",
+        "03:00 م",
+        "05:00 م",
+        "07:00 م"
+      ],
+      "isAvailable": true
+    },
+    {
+      "id": "22",
+      "workerId": 22,
+      "workingDays": [
+        6,
+        7,
+        1,
+        2,
+        3,
+        4
+      ],
+      "dayOff": 5,
+      "timeSlots": [
+        "09:00 ص",
+        "11:00 ص",
+        "01:00 م",
+        "03:00 م",
+        "05:00 م",
+        "07:00 م"
+      ],
+      "isAvailable": true
+    },
+    {
+      "id": "23",
+      "workerId": 23,
+      "workingDays": [
+        6,
+        7,
+        1,
+        2,
+        3,
+        4
+      ],
+      "dayOff": 5,
+      "timeSlots": [
+        "09:00 ص",
+        "11:00 ص",
+        "01:00 م",
+        "03:00 م",
+        "05:00 م",
+        "07:00 م"
+      ],
+      "isAvailable": true
+    },
+    {
+      "id": "24",
+      "workerId": 24,
+      "workingDays": [
+        6,
+        7,
+        1,
+        2,
+        3,
+        4
+      ],
+      "dayOff": 5,
+      "timeSlots": [
+        "09:00 ص",
+        "11:00 ص",
+        "01:00 م",
+        "03:00 م",
+        "05:00 م",
+        "07:00 م"
+      ],
+      "isAvailable": true
+    },
+    {
+      "id": "25",
+      "workerId": 25,
+      "workingDays": [
+        6,
+        7,
+        1,
+        2,
+        3,
+        4
+      ],
+      "dayOff": 5,
+      "timeSlots": [
+        "09:00 ص",
+        "11:00 ص",
+        "01:00 م",
+        "03:00 م",
+        "05:00 م",
+        "07:00 م"
+      ],
+      "isAvailable": true
+    },
+    {
+      "id": "26",
+      "workerId": 26,
+      "workingDays": [
+        6,
+        7,
+        1,
+        2,
+        3,
+        4
+      ],
+      "dayOff": 5,
+      "timeSlots": [
+        "09:00 ص",
+        "11:00 ص",
+        "01:00 م",
+        "03:00 م",
+        "05:00 م",
+        "07:00 م"
+      ],
+      "isAvailable": true
+    },
+    {
+      "id": "27",
+      "workerId": 27,
+      "workingDays": [
+        6,
+        7,
+        1,
+        2,
+        3,
+        4
+      ],
+      "dayOff": 5,
+      "timeSlots": [
+        "09:00 ص",
+        "11:00 ص",
+        "01:00 م",
+        "03:00 م",
+        "05:00 م",
+        "07:00 م"
+      ],
+      "isAvailable": true
+    },
+    {
+      "id": "28",
+      "workerId": 28,
+      "workingDays": [
+        6,
+        7,
+        1,
+        2,
+        3,
+        4
+      ],
+      "dayOff": 5,
+      "timeSlots": [
+        "09:00 ص",
+        "11:00 ص",
+        "01:00 م",
+        "03:00 م",
+        "05:00 م",
+        "07:00 م"
+      ],
+      "isAvailable": true
+    },
+    {
+      "id": "29",
+      "workerId": 29,
+      "workingDays": [
+        6,
+        7,
+        1,
+        2,
+        3,
+        4
+      ],
+      "dayOff": 5,
+      "timeSlots": [
+        "09:00 ص",
+        "11:00 ص",
+        "01:00 م",
+        "03:00 م",
+        "05:00 م",
+        "07:00 م"
+      ],
+      "isAvailable": true
+    },
+    {
+      "id": "30",
+      "workerId": 30,
+      "workingDays": [
+        6,
+        7,
+        1,
+        2,
+        3,
+        4
+      ],
+      "dayOff": 5,
+      "timeSlots": [
+        "09:00 ص",
+        "11:00 ص",
+        "01:00 م",
+        "03:00 م",
+        "05:00 م",
+        "07:00 م"
+      ],
+      "isAvailable": true
+    },
+    {
+      "id": "31",
+      "workerId": 31,
+      "workingDays": [
+        6,
+        7,
+        1,
+        2,
+        3,
+        4
+      ],
+      "dayOff": 5,
+      "timeSlots": [
+        "09:00 ص",
+        "11:00 ص",
+        "01:00 م",
+        "03:00 م",
+        "05:00 م",
+        "07:00 م"
+      ],
+      "isAvailable": true
+    },
+    {
+      "id": "32",
+      "workerId": 32,
+      "workingDays": [
+        6,
+        7,
+        1,
+        2,
+        3,
+        4
+      ],
+      "dayOff": 5,
+      "timeSlots": [
+        "09:00 ص",
+        "11:00 ص",
+        "01:00 م",
+        "03:00 م",
+        "05:00 م",
+        "07:00 م"
+      ],
+      "isAvailable": true
+    },
+    {
+      "id": "33",
+      "workerId": 33,
+      "workingDays": [
+        6,
+        7,
+        1,
+        2,
+        3,
+        4
+      ],
+      "dayOff": 5,
+      "timeSlots": [
+        "09:00 ص",
+        "11:00 ص",
+        "01:00 م",
+        "03:00 م",
+        "05:00 م",
+        "07:00 م"
+      ],
+      "isAvailable": true
+    },
+    {
+      "id": "34",
+      "workerId": 34,
+      "workingDays": [
+        6,
+        7,
+        1,
+        2,
+        3,
+        4
+      ],
+      "dayOff": 5,
+      "timeSlots": [
+        "09:00 ص",
+        "11:00 ص",
+        "01:00 م",
+        "03:00 م",
+        "05:00 م",
+        "07:00 م"
+      ],
+      "isAvailable": true
+    },
+    {
+      "id": "35",
+      "workerId": 35,
+      "workingDays": [
+        6,
+        7,
+        1,
+        2,
+        3,
+        4
+      ],
+      "dayOff": 5,
+      "timeSlots": [
+        "09:00 ص",
+        "11:00 ص",
+        "01:00 م",
+        "03:00 م",
+        "05:00 م",
+        "07:00 م"
+      ],
+      "isAvailable": true
+    },
+    {
+      "id": "36",
+      "workerId": 36,
+      "workingDays": [
+        6,
+        7,
+        1,
+        2,
+        3,
+        4
+      ],
+      "dayOff": 5,
+      "timeSlots": [
+        "09:00 ص",
+        "11:00 ص",
+        "01:00 م",
+        "03:00 م",
+        "05:00 م",
+        "07:00 م"
+      ],
+      "isAvailable": true
+    },
+    {
+      "id": "37",
+      "workerId": 37,
+      "workingDays": [
+        6,
+        7,
+        1,
+        2,
+        3,
+        4
+      ],
+      "dayOff": 5,
+      "timeSlots": [
+        "09:00 ص",
+        "11:00 ص",
+        "01:00 م",
+        "03:00 م",
+        "05:00 م",
+        "07:00 م"
+      ],
+      "isAvailable": true
+    },
+    {
+      "id": "38",
+      "workerId": 38,
+      "workingDays": [
+        6,
+        7,
+        1,
+        2,
+        3,
+        4
+      ],
+      "dayOff": 5,
+      "timeSlots": [
+        "09:00 ص",
+        "11:00 ص",
+        "01:00 م",
+        "03:00 م",
+        "05:00 م",
+        "07:00 م"
+      ],
+      "isAvailable": true
+    },
+    {
+      "id": "39",
+      "workerId": 39,
+      "workingDays": [
+        6,
+        7,
+        1,
+        2,
+        3,
+        4
+      ],
+      "dayOff": 5,
+      "timeSlots": [
+        "09:00 ص",
+        "11:00 ص",
+        "01:00 م",
+        "03:00 م",
+        "05:00 م",
+        "07:00 م"
+      ],
+      "isAvailable": true
+    },
+    {
+      "id": "40",
+      "workerId": 40,
+      "workingDays": [
+        6,
+        7,
+        1,
+        2,
+        3,
+        4
+      ],
+      "dayOff": 5,
+      "timeSlots": [
+        "09:00 ص",
+        "11:00 ص",
+        "01:00 م",
+        "03:00 م",
+        "05:00 م",
+        "07:00 م"
+      ],
+      "isAvailable": true
+    }
+  ],
+  "offers": [
+    {
+      "id": "1",
+      "title": "عرض الأسبوع",
+      "description": "شوقي عامل خصم %30 على تركيب الأبواب",
+      "discountPercent": 30,
+      "ctaLabel": "احجز دلوقتي",
+      "image": "",
+      "isActive": true,
+      "displayOrder": 1
+    }
+  ],
+  "bookings": [
+    {
+      "id": "1",
+      "workerId": 2,
+      "workerName": "محمد علي",
+      "workerJob": "كهربائي",
+      "workerAvatar": "assets/images/workers/worker_3.png",
+      "categoryId": 2,
+      "serviceName": "خدمة الكهرباء",
+      "date": "2026-12-16",
+      "time": "09:00 ص",
+      "price": 250,
+      "status": "pending",
+      "createdAt": "2026-12-09T10:15:00+02:00",
+      "updatedAt": "2026-12-09T10:15:00+02:00",
+      "acceptedAt": null,
+      "completedAt": null,
+      "cancelledAt": null
+    },
+    {
+      "id": "2",
+      "workerId": 1,
+      "workerName": "أحمد محمد",
+      "workerJob": "سباك",
+      "workerAvatar": "assets/images/workers/worker_2.jpg",
+      "categoryId": 1,
+      "serviceName": "خدمة السباكة",
+      "date": "2026-11-25",
+      "time": "11:00 ص",
+      "price": 200,
+      "status": "completed",
+      "createdAt": "2026-11-20T09:30:00+02:00",
+      "updatedAt": "2026-11-25T13:00:00+02:00",
+      "acceptedAt": "2026-11-21T12:00:00+02:00",
+      "completedAt": "2026-11-25T13:00:00+02:00",
+      "cancelledAt": null
+    },
+    {
+      "id": "3",
+      "workerId": 5,
+      "workerName": "يوسف أحمد",
+      "workerJob": "نقاش",
+      "workerAvatar": "assets/images/workers/worker_2.jpg",
+      "categoryId": 3,
+      "serviceName": "خدمة النقاشة",
+      "date": "2026-11-18",
+      "time": "03:00 م",
+      "price": 350,
+      "status": "cancelled",
+      "createdAt": "2026-11-15T17:45:00+02:00",
+      "updatedAt": "2026-11-16T08:20:00+02:00",
+      "acceptedAt": null,
+      "completedAt": null,
+      "cancelledAt": "2026-11-16T08:20:00+02:00"
+    }
+  ],
+  "notifications": [
+    {
+      "id": "1",
+      "title": "تم إنشاء الحجز",
+      "message": "تم استلام طلب حجزك مع محمد علي، وهنبلغك أول ما يتم قبول الحجز.",
+      "type": "bookingCreated",
+      "bookingId": "1",
+      "workerId": 2,
+      "workerName": "محمد علي",
+      "workerAvatar": "assets/images/workers/worker_3.png",
+      "actionLabel": "عرض الحجز",
+      "appointmentText": "16 ديسمبر 2026 - 09:00 ص",
+      "isRead": true,
+      "createdAt": "2026-12-09T10:15:00+02:00"
+    },
+    {
+      "id": "2",
+      "title": "تم إنهاء الخدمة",
+      "message": "أحمد محمد خلّص الخدمة بنجاح. شاركنا تقييمك لتجربتك.",
+      "type": "workCompleted",
+      "bookingId": "2",
+      "workerId": 1,
+      "workerName": "أحمد محمد",
+      "workerAvatar": "assets/images/workers/worker_2.jpg",
+      "actionLabel": "قيّم الخدمة",
+      "appointmentText": "25 نوفمبر 2026 - 11:00 ص",
+      "isRead": false,
+      "createdAt": "2026-11-25T13:00:00+02:00"
+    },
+    {
+      "id": "3",
+      "title": "تم قبول طلبك",
+      "message": "أحمد محمد قبل طلب الحجز. الخدمة هتتم في الموعد المتفق عليه.",
+      "type": "bookingAccepted",
+      "bookingId": "2",
+      "workerId": 1,
+      "workerName": "أحمد محمد",
+      "workerAvatar": "assets/images/workers/worker_2.jpg",
+      "actionLabel": "عرض الحجز",
+      "appointmentText": "25 نوفمبر 2026 - 11:00 ص",
+      "isRead": true,
+      "createdAt": "2026-11-21T12:00:00+02:00"
+    }
+  ],
+  "reviews": []
+}

@@ -13,12 +13,19 @@ class SplashCubit extends Cubit<SplashState> {
   Future<void> checkUserSession() async {
     emit(SplashLoading());
 
-    final user = await firebaseAuth.authStateChanges().first;
+    try {
+      final user = await firebaseAuth.authStateChanges().first;
+      if (isClosed) return;
 
-    if (user != null) {
-      emit(SplashAuthenticated());
-    } else {
-      emit(SplashUnauthenticated());
+      if (user != null) {
+        emit(SplashAuthenticated());
+      } else {
+        emit(SplashUnauthenticated());
+      }
+    } catch (_) {
+      if (!isClosed) {
+        emit(SplashUnauthenticated());
+      }
     }
   }
 }
