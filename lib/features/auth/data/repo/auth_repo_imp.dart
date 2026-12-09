@@ -32,18 +32,40 @@ class AuthRepositoryImpl implements AuthRepository {
 
   @override
   Future<Either<Failure, UserEntity>> register({
-    required String username,
+    required String fullName,
     required String email,
+    required String phone,
     required String password,
   }) async {
     try {
       final user = await dataSource.register(
-        username: username,
+        fullName: fullName,
         email: email,
+        phone: phone,
         password: password,
       );
 
       return Right(user.toEntity());
+    } catch (e) {
+      return Left(ErrorHandler.handle(e));
+    }
+  }
+
+  @override
+  Future<Either<Failure, void>> resetPassword({required String email}) async {
+    try {
+      await dataSource.resetPassword(email: email);
+      return const Right(null);
+    } catch (e) {
+      return Left(ErrorHandler.handle(e));
+    }
+  }
+
+  @override
+  Future<Either<Failure, void>> logout() async {
+    try {
+      await dataSource.logout();
+      return const Right(null);
     } catch (e) {
       return Left(ErrorHandler.handle(e));
     }

@@ -9,12 +9,13 @@ abstract class AuthRepository {
   });
 
   Future<Either<Failure, UserEntity>> register({
-    required String username,
+    required String fullName,
     required String email,
+    required String phone,
     required String password,
   });
 
- 
+  Future<Either<Failure, void>> resetPassword({required String email});
 
- 
+  Future<Either<Failure, void>> logout();
 }

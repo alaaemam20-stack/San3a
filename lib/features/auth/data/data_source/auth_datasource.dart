@@ -7,13 +7,13 @@ abstract class AuthRemoteDataSource {
   });
 
   Future<UserModel> register({
-    required String username,
+    required String fullName,
     required String email,
-   
+    required String phone,
     required String password,
   });
 
- 
+  Future<void> resetPassword({required String email});
 
-
+  Future<void> logout();
 }

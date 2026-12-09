@@ -50,3 +50,8 @@ app.*.map.json
 
 # Mock backend dependencies
 /mock_backend/node_modules/
+
+# Environment variables
+.env
+.env.*
+!.env.example

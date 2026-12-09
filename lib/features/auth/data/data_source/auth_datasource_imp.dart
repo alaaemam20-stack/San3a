@@ -16,9 +16,9 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
 
   @override
   Future<UserModel> register({
-    required String username,
+    required String fullName,
     required String email,
-   
+    required String phone,
     required String password,
   }) async {
     final credential = await firebaseAuth.createUserWithEmailAndPassword(
@@ -29,21 +29,27 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
     final user = credential.user;
 
     if (user == null) {
-      throw Exception('User registration failed.');
+      throw FirebaseAuthException(
+        code: 'internal-error',
+        message: 'User registration failed.',
+      );
     }
 
-    await user.updateDisplayName(username);
+    await user.updateDisplayName(fullName);
 
     final userModel = UserModel(
       id: user.uid,
-      name: username,
+      fullName: fullName,
       email: email,
+      phone: phone,
+      photoUrl: user.photoURL,
+      role: 'customer',
     );
 
     await firestore
         .collection('users')
         .doc(user.uid)
-        .set(userModel.toJson());
+        .set(userModel.toCreateJson(), SetOptions(merge: true));
 
     return userModel;
   }
@@ -61,24 +67,33 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
     final user = credential.user;
 
     if (user == null) {
-      throw Exception('Login failed.');
+      throw FirebaseAuthException(
+        code: 'internal-error',
+        message: 'Login failed.',
+      );
     }
 
-    final document = await firestore
-        .collection('users')
-        .doc(user.uid)
-        .get();
-
+    final docRef = firestore.collection('users').doc(user.uid);
+    final document = await docRef.get();
     final userData = document.data();
 
-    if (userData == null) {
-      throw Exception('User data not found.');
+    // Recover safely from partial registration without creating a duplicate Auth account.
+    if (!document.exists || userData == null) {
+      final recoveredModel = UserModel.fromFirebaseUser(user);
+      await docRef.set(recoveredModel.toCreateJson(), SetOptions(merge: true));
+      return recoveredModel;
     }
 
-    return UserModel.fromJson(userData);
+    return UserModel.fromJson(userData, docId: user.uid);
   }
 
+  @override
+  Future<void> resetPassword({required String email}) async {
+    await firebaseAuth.sendPasswordResetEmail(email: email);
+  }
 
-
- 
+  @override
+  Future<void> logout() async {
+    await firebaseAuth.signOut();
+  }
 }

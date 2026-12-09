@@ -1,67 +1,59 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:san_aa/core/constants/app_colors.dart';
+import 'package:san_aa/core/di/service_locator.dart';
+import 'package:san_aa/core/widgets/san3a_bottom_nav_bar.dart';
 import 'package:san_aa/features/app_section.dart/peresentation/view_model/app_section_cubit.dart';
 import 'package:san_aa/features/app_section.dart/peresentation/view_model/app_section_state.dart';
-
-
-// Import screens
-
+import 'package:san_aa/features/home/presentation/view/screens/home_screen.dart';
+import 'package:san_aa/features/home/presentation/view/screens/services_screen.dart';
+import 'package:san_aa/features/home/presentation/view_model/home_cubit.dart';
+import 'package:san_aa/features/orders/presentation/view/screens/my_orders_screen.dart';
+import 'package:san_aa/features/orders/presentation/view_model/orders_cubit.dart';
+import 'package:san_aa/features/profile/presentation/view/screens/profile_screen.dart';
+import 'package:san_aa/features/profile/presentation/view_model/profile_cubit.dart';
 
 class BottomNavUI extends StatelessWidget {
-  const BottomNavUI({super.key});
+  final int initialIndex;
+
+  const BottomNavUI({super.key, this.initialIndex = 0});
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (_) => AppSectionCubit(),
-      child: BlocBuilder<AppSectionCubit, AppSectionState>(
-        builder: (context, state) {
-          return Scaffold(
-            body: IndexedStack(
-              index: state?.currentIndex,
-              children: const [
-                // HomeScreen(),
-                // ServicesScreen(),
-                // MyRequestsScreen(),
-                // ProfileScreen(),
-              ],
-            ),
-
-            bottomNavigationBar: BottomNavigationBar(
-              type: BottomNavigationBarType.fixed,
-              currentIndex: state.currentIndex,
-              onTap: (index) {
-                context.read<AppSectionCubit>().changeTab(index);
-              },
-              selectedItemColor: AppColors.primary,
-              unselectedItemColor: AppColors.textSecondary,
-              backgroundColor: AppColors.surface,
-              items: const [
-                BottomNavigationBarItem(
-                  icon: Icon(Icons.home_outlined),
-                  activeIcon: Icon(Icons.home),
-                  label: 'Home',
-                ),
-                BottomNavigationBarItem(
-                  icon: Icon(Icons.handyman_outlined),
-                  activeIcon: Icon(Icons.handyman),
-                  label: 'Services',
-                ),
-                BottomNavigationBarItem(
-                  icon: Icon(Icons.receipt_long_outlined),
-                  activeIcon: Icon(Icons.receipt_long),
-                  label: 'My Requests',
-                ),
-                BottomNavigationBarItem(
-                  icon: Icon(Icons.person_outline),
-                  activeIcon: Icon(Icons.person),
-                  label: 'Profile',
-                ),
-              ],
-            ),
-          );
-        },
+    return Directionality(
+      textDirection: TextDirection.rtl,
+      child: MultiBlocProvider(
+        providers: [
+          BlocProvider(
+            create: (_) => AppSectionCubit()..changeTab(initialIndex),
+          ),
+          BlocProvider(create: (_) => getIt<HomeCubit>()..loadHomeData()),
+          BlocProvider(create: (_) => getIt<OrdersCubit>()..loadOrders()),
+          BlocProvider(create: (_) => getIt<ProfileCubit>()..loadProfile()),
+        ],
+        child: BlocBuilder<AppSectionCubit, AppSectionState>(
+          builder: (context, state) {
+            return Scaffold(
+              body: IndexedStack(
+                index: state.currentIndex,
+                children: const [
+                  HomeScreen(),
+                  ServicesScreen(),
+                  MyOrdersScreen(),
+                  ProfileScreen(),
+                ],
+              ),
+              bottomNavigationBar: San3aBottomNavBar(
+                currentIndex: state.currentIndex,
+                onTap: (index) {
+                  context.read<AppSectionCubit>().changeTab(index);
+                },
+                onCenterFabTap: () {
+                  context.read<AppSectionCubit>().changeTab(1);
+                },
+              ),
+            );
+          },
+        ),
       ),
     );
   }

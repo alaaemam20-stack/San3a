@@ -17,3 +17,11 @@ class AuthError extends AuthState {
 
   AuthError(this.message);
 }
+
+class AuthPasswordResetSent extends AuthState {
+  final String email;
+
+  AuthPasswordResetSent(this.email);
+}
+
+class AuthLoggedOut extends AuthState {}

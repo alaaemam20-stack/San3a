@@ -11,13 +11,15 @@ class RegisterUseCase {
   RegisterUseCase(this.repository);
 
   Future<Either<Failure, UserEntity>> call({
-    required String username,
+    required String fullName,
     required String email,
+    required String phone,
     required String password,
   }) {
     return repository.register(
-      username: username,
+      fullName: fullName,
       email: email,
+      phone: phone,
       password: password,
     );
   }
