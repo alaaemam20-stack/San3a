@@ -1,11 +1,6 @@
-import 'package:flutter/material.dart';
 
 class Failure {
-  final String Function(BuildContext context) getMessage;
+  final String message;
 
-  Failure(this.getMessage);
-
-  factory Failure.ofString(String message) {
-    return Failure((_) => message);
-  }
+  const Failure(this.message);
 }

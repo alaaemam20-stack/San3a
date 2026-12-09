@@ -1,7 +1,10 @@
 
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
+import 'package:san_aa/core/routes/app_router.dart';
+import 'package:san_aa/core/di/service_locator.dart';
 import 'package:san_aa/firebase_options.dart';
+
 import 'core/theme/app_theme.dart';
 
 void main() async {
@@ -10,6 +13,8 @@ void main() async {
   await Firebase.initializeApp(
     options: DefaultFirebaseOptions.currentPlatform,
   );
+
+  configureDependencies();
 
   runApp(const SanaaApp());
 }
@@ -22,12 +27,9 @@ class SanaaApp extends StatelessWidget {
     return MaterialApp(
       title: 'صنعة',
       debugShowCheckedModeBanner: false,
+      initialRoute: AppRouter.splash,
+      onGenerateRoute: AppRouter.generateRoute,
       theme: AppTheme.lightTheme,
-      home: const Scaffold(
-        body: Center(
-          child: Text('صنعة'),
-        ),
-      ),
     );
   }
 }
