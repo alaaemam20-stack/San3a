@@ -46,3 +46,7 @@ app.*.map.json
 
 # Widget Preview related
 .widget_preview/
+
+
+# Mock backend dependencies
+/mock_backend/node_modules/
