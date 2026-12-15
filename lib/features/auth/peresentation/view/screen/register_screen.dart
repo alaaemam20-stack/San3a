@@ -24,6 +24,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
   final phoneController = TextEditingController();
   final passwordController = TextEditingController();
   final confirmPasswordController = TextEditingController();
+  bool _hasNavigatedToLogin = false;
 
   @override
   void dispose() {
@@ -79,10 +80,19 @@ class _RegisterScreenState extends State<RegisterScreen> {
         body: SafeArea(
           child: BlocConsumer<AuthCubit, AuthState>(
             listener: (context, state) {
-              if (state is AuthSuccess) {
+              if (state is AuthRegisterSuccess && !_hasNavigatedToLogin) {
+                _hasNavigatedToLogin = true;
+                ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(
+                    content: Text(
+                      'تم إنشاء الحساب بنجاح، يمكنك تسجيل الدخول الآن',
+                    ),
+                    backgroundColor: AppColors.success,
+                  ),
+                );
                 Navigator.pushNamedAndRemoveUntil(
                   context,
-                  AppRouter.appSection,
+                  AppRouter.login,
                   (route) => false,
                 );
               } else if (state is AuthError) {
@@ -243,12 +253,14 @@ class _RegisterScreenState extends State<RegisterScreen> {
                                 style: TextStyle(fontSize: 14.sp),
                               ),
                               TextButton(
-                                onPressed: () {
-                                  Navigator.pushReplacementNamed(
-                                    context,
-                                    AppRouter.login,
-                                  );
-                                },
+                                onPressed: state is AuthLoading
+                                    ? null
+                                    : () {
+                                        Navigator.pushReplacementNamed(
+                                          context,
+                                          AppRouter.login,
+                                        );
+                                      },
                                 child: Text(
                                   'تسجيل الدخول',
                                   style: TextStyle(

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:san_aa/core/di/service_locator.dart';
+import 'package:san_aa/core/routes/app_router.dart';
 import 'package:san_aa/core/widgets/san3a_bottom_nav_bar.dart';
 import 'package:san_aa/features/app_section.dart/peresentation/view_model/app_section_cubit.dart';
 import 'package:san_aa/features/app_section.dart/peresentation/view_model/app_section_state.dart';
@@ -48,7 +49,7 @@ class BottomNavUI extends StatelessWidget {
                   context.read<AppSectionCubit>().changeTab(index);
                 },
                 onCenterFabTap: () {
-                  context.read<AppSectionCubit>().changeTab(1);
+                  Navigator.pushNamed(context, AppRouter.craftsmen);
                 },
               ),
             );

@@ -39,6 +39,7 @@ class AuthCubit extends Cubit<AuthState> {
     required String phone,
     required String password,
   }) async {
+    if (state is AuthLoading) return;
     emit(AuthLoading());
 
     final result = await registerUseCase(
@@ -48,9 +49,11 @@ class AuthCubit extends Cubit<AuthState> {
       password: password,
     );
 
+    if (isClosed) return;
+
     result.fold(
       (failure) => emit(AuthError(failure.message)),
-      (user) => emit(AuthSuccess(user)),
+      (user) => emit(AuthRegisterSuccess(user)),
     );
   }
 

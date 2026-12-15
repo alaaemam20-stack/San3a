@@ -28,8 +28,13 @@ import 'package:san_aa/features/orders/presentation/view_model/orders_cubit.dart
 import 'package:san_aa/features/profile/domain/entity/profile_entity.dart';
 import 'package:san_aa/features/profile/domain/repo/profile_repository.dart';
 import 'package:san_aa/features/profile/presentation/view_model/profile_cubit.dart';
+import 'package:san_aa/features/services/domain/repo/services_repository.dart';
+import 'package:san_aa/features/services/presentation/view/screens/craftsmen_screen.dart';
+import 'package:san_aa/features/services/presentation/view_model/craftsmen_cubit.dart';
 
 class _StubAuthRepo implements AuthRepository {
+  bool shouldRegisterFail = false;
+
   @override
   Future<Either<Failure, UserEntity>> login({
     required String email,
@@ -45,7 +50,19 @@ class _StubAuthRepo implements AuthRepository {
     required String email,
     required String phone,
     required String password,
-  }) async => const Left(Failure('stub'));
+  }) async {
+    if (shouldRegisterFail) {
+      return const Left(Failure('This email is already registered.'));
+    }
+    return const Right(
+      UserEntity(
+        id: 'uid_1',
+        fullName: 'Alaa',
+        email: 'alaa@gmail.com',
+        phone: '01012345678',
+      ),
+    );
+  }
 
   @override
   Future<Either<Failure, void>> resetPassword({required String email}) async =>
@@ -129,21 +146,66 @@ class _StubProfileRepo implements ProfileRepository {
   }) async => getProfile();
 }
 
+class _StubServicesRepo implements ServicesRepository {
+  @override
+  Future<Either<Failure, CraftsmenBundle>> getCraftsmenData() async {
+    return const Right(
+      CraftsmenBundle(
+        categories: [
+          CategoryEntity(
+            id: '1',
+            name: 'سباكة',
+            icon: 'wrench',
+            isActive: true,
+            displayOrder: 1,
+          ),
+        ],
+        workers: [
+          WorkerEntity(
+            id: '1',
+            name: 'أحمد محمد',
+            avatar: '',
+            job: 'سباك',
+            address: 'مدينة نصر',
+            rate: 4.8,
+            mission: 'إصلاح تسربات',
+            price: 200,
+            categoryId: 1,
+            reviewsCount: 0,
+            completedJobsCount: 0,
+            isVerified: false,
+          ),
+        ],
+      ),
+    );
+  }
+
+  @override
+  Future<Either<Failure, ServiceDetailsBundle>> getServiceDetails(
+    int categoryId,
+  ) async => const Right(ServiceDetailsBundle(service: null, topWorkers: []));
+}
+
+late _StubAuthRepo _authRepo;
+
 void main() {
   setUp(() async {
     await getIt.reset();
-    final repo = _StubAuthRepo();
+    _authRepo = _StubAuthRepo();
     getIt.registerFactory<AuthCubit>(
       () => AuthCubit(
-        LoginUseCase(repo),
-        RegisterUseCase(repo),
-        ResetPasswordUseCase(repo),
-        LogoutUseCase(repo),
+        LoginUseCase(_authRepo),
+        RegisterUseCase(_authRepo),
+        ResetPasswordUseCase(_authRepo),
+        LogoutUseCase(_authRepo),
       ),
     );
     getIt.registerFactory<HomeCubit>(() => HomeCubit(_StubHomeRepo()));
     getIt.registerFactory<OrdersCubit>(() => OrdersCubit(_StubOrdersRepo()));
     getIt.registerFactory<ProfileCubit>(() => ProfileCubit(_StubProfileRepo()));
+    getIt.registerFactory<CraftsmenCubit>(
+      () => CraftsmenCubit(_StubServicesRepo()),
+    );
   });
 
   tearDown(() async {
@@ -227,6 +289,122 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.byType(RegisterScreen), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('Center bottom nav icon opens CraftsmenScreen via AppRouter', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      ScreenUtilInit(
+        designSize: const Size(402, 874),
+        builder: (_, _) => MaterialApp(
+          initialRoute: AppRouter.appSection,
+          onGenerateInitialRoutes: (_) => [
+            AppRouter.generateRoute(
+              const RouteSettings(name: AppRouter.appSection),
+            ),
+          ],
+          onGenerateRoute: AppRouter.generateRoute,
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    final navBar = find.byType(San3aBottomNavBar);
+    expect(navBar, findsOneWidget);
+
+    await tester.tap(
+      find.descendant(
+        of: navBar,
+        matching: find.byIcon(Icons.engineering_rounded),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.byType(CraftsmenScreen), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets(
+    'Successful registration shows message and navigates to LoginScreen',
+    (tester) async {
+      await tester.pumpWidget(
+        ScreenUtilInit(
+          designSize: const Size(402, 874),
+          builder: (_, _) => MaterialApp(
+            initialRoute: AppRouter.register,
+            onGenerateInitialRoutes: (_) => [
+              AppRouter.generateRoute(
+                const RouteSettings(name: AppRouter.register),
+              ),
+            ],
+            onGenerateRoute: AppRouter.generateRoute,
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      final fields = find.byType(TextFormField);
+      await tester.enterText(fields.at(0), 'Alaa Khaled');
+      await tester.enterText(fields.at(1), 'alaa@gmail.com');
+      await tester.enterText(fields.at(2), '01012345678');
+      await tester.enterText(fields.at(3), 'password123');
+      await tester.enterText(fields.at(4), 'password123');
+
+      final submitBtn = find.widgetWithText(ElevatedButton, 'إنشاء حساب');
+      await tester.ensureVisible(submitBtn);
+      await tester.pumpAndSettle();
+      await tester.tap(submitBtn);
+      await tester.pumpAndSettle();
+
+      expect(find.byType(LoginScreen), findsOneWidget);
+      expect(find.byType(RegisterScreen), findsNothing);
+      expect(
+        find.text('تم إنشاء الحساب بنجاح، يمكنك تسجيل الدخول الآن'),
+        findsOneWidget,
+      );
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets('Failed registration stays on RegisterScreen and shows error', (
+    tester,
+  ) async {
+    _authRepo.shouldRegisterFail = true;
+
+    await tester.pumpWidget(
+      ScreenUtilInit(
+        designSize: const Size(402, 874),
+        builder: (_, _) => MaterialApp(
+          initialRoute: AppRouter.register,
+          onGenerateInitialRoutes: (_) => [
+            AppRouter.generateRoute(
+              const RouteSettings(name: AppRouter.register),
+            ),
+          ],
+          onGenerateRoute: AppRouter.generateRoute,
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    final fields = find.byType(TextFormField);
+    await tester.enterText(fields.at(0), 'Alaa Khaled');
+    await tester.enterText(fields.at(1), 'alaa@gmail.com');
+    await tester.enterText(fields.at(2), '01012345678');
+    await tester.enterText(fields.at(3), 'password123');
+    await tester.enterText(fields.at(4), 'password123');
+
+    final submitBtn = find.widgetWithText(ElevatedButton, 'إنشاء حساب');
+    await tester.ensureVisible(submitBtn);
+    await tester.pumpAndSettle();
+    await tester.tap(submitBtn);
+    await tester.pumpAndSettle();
+
+    expect(find.byType(RegisterScreen), findsOneWidget);
+    expect(find.byType(LoginScreen), findsNothing);
+    expect(find.text('This email is already registered.'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 }

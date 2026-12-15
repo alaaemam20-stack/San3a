@@ -111,7 +111,31 @@ void main() {
     expect((states[1] as AuthError).message, 'Invalid email or password.');
   });
 
-  test('register forwards fullName and phone and emits AuthSuccess', () async {
+  test(
+    'register forwards fullName and phone and emits AuthRegisterSuccess',
+    () async {
+      final states = <AuthState>[];
+      final sub = cubit.stream.listen(states.add);
+
+      await cubit.register(
+        fullName: 'Alaa Khaled',
+        email: 'alaa@gmail.com',
+        phone: '01099999999',
+        password: 'password123',
+      );
+      await Future<void>.delayed(Duration.zero);
+      await sub.cancel();
+
+      expect(fakeRepo.capturedFullName, 'Alaa Khaled');
+      expect(fakeRepo.capturedPhone, '01099999999');
+      expect(states.length, 2);
+      expect(states[0], isA<AuthLoading>());
+      expect(states[1], isA<AuthRegisterSuccess>());
+    },
+  );
+
+  test('register emits AuthError on failure', () async {
+    fakeRepo.shouldFail = true;
     final states = <AuthState>[];
     final sub = cubit.stream.listen(states.add);
 
@@ -124,9 +148,10 @@ void main() {
     await Future<void>.delayed(Duration.zero);
     await sub.cancel();
 
-    expect(fakeRepo.capturedFullName, 'Alaa Khaled');
-    expect(fakeRepo.capturedPhone, '01099999999');
-    expect(states.last, isA<AuthSuccess>());
+    expect(states.length, 2);
+    expect(states[0], isA<AuthLoading>());
+    expect(states[1], isA<AuthError>());
+    expect((states[1] as AuthError).message, 'This email is already registered.');
   });
 
   test('resetPassword emits AuthPasswordResetSent on success', () async {

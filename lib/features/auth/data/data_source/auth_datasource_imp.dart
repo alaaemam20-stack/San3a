@@ -35,8 +35,6 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
       );
     }
 
-    await user.updateDisplayName(fullName);
-
     final userModel = UserModel(
       id: user.uid,
       fullName: fullName,
@@ -46,10 +44,21 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
       role: 'customer',
     );
 
-    await firestore
-        .collection('users')
-        .doc(user.uid)
-        .set(userModel.toCreateJson(), SetOptions(merge: true));
+    try {
+      await user.updateDisplayName(fullName);
+
+      await firestore
+          .collection('users')
+          .doc(user.uid)
+          .set(userModel.toCreateJson(), SetOptions(merge: true));
+    } catch (_) {
+      try {
+        await firebaseAuth.signOut();
+      } catch (_) {}
+      rethrow;
+    }
+
+    await firebaseAuth.signOut();
 
     return userModel;
   }
