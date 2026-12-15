@@ -1,11 +1,12 @@
+
 {
   "name": "mock_backend",
   "version": "1.0.0",
-  "description": "",
+  "description": "San3a Mock Backend",
   "main": "index.js",
-"scripts": {
-  "server": "json-server db.json --host 0.0.0.0 --port 3000"
-},
+  "scripts": {
+    "server": "json-server db.json --host 0.0.0.0 --port 3000"
+  },
   "keywords": [],
   "author": "",
   "license": "ISC",
