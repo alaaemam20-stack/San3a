@@ -4,6 +4,7 @@ import 'package:injectable/injectable.dart';
 import 'package:san_aa/features/auth/data/data_source/auth_datasource.dart';
 
 import '../models/user_model.dart';
+
 @LazySingleton(as: AuthRemoteDataSource)
 class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
   final FirebaseAuth firebaseAuth;
@@ -58,6 +59,9 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
       rethrow;
     }
 
+    await firebaseAuth.signOut();
+
+    // Sign out after registration so the user logs in explicitly.
     await firebaseAuth.signOut();
 
     return userModel;

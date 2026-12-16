@@ -64,75 +64,6 @@ class _LoginScreenState extends State<LoginScreen> {
     );
   }
 
-  Future<void> _showForgotPasswordDialog(BuildContext screenContext) async {
-    final resetEmailController = TextEditingController(
-      text: emailController.text.trim(),
-    );
-    final dialogFormKey = GlobalKey<FormState>();
-
-    await showDialog<void>(
-      context: screenContext,
-      builder: (dialogContext) {
-        return Directionality(
-          textDirection: TextDirection.rtl,
-          child: AlertDialog(
-            backgroundColor: AppColors.surface,
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(16.r),
-            ),
-            title: Text(
-              'إعادة تعيين كلمة المرور',
-              style: TextStyle(
-                fontSize: 18.sp,
-                fontWeight: FontWeight.bold,
-                color: AppColors.textPrimary,
-              ),
-            ),
-            content: Form(
-              key: dialogFormKey,
-              child: CustomTextFormField(
-                controller: resetEmailController,
-                hintText: 'example@gmail.com',
-                keyboardType: TextInputType.emailAddress,
-                action: TextInputAction.done,
-                validator: (value) {
-                  if (value == null || value.trim().isEmpty) {
-                    return 'من فضلك أدخل البريد الإلكتروني';
-                  }
-                  if (!value.contains('@') || !value.contains('.')) {
-                    return 'البريد الإلكتروني غير صحيح';
-                  }
-                  return null;
-                },
-              ),
-            ),
-            actions: [
-              TextButton(
-                onPressed: () => Navigator.of(dialogContext).pop(),
-                child: const Text('إلغاء'),
-              ),
-              ElevatedButton(
-                onPressed: () {
-                  if (dialogFormKey.currentState!.validate()) {
-                    final email = resetEmailController.text.trim();
-                    Navigator.of(dialogContext).pop();
-                    screenContext.read<AuthCubit>().resetPassword(email: email);
-                  }
-                },
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: AppColors.secondary,
-                  minimumSize: const Size(96, 42),
-                ),
-                child: const Text('إرسال'),
-              ),
-            ],
-          ),
-        );
-      },
-    );
-    resetEmailController.dispose();
-  }
-
   @override
   Widget build(BuildContext context) {
     return Directionality(
@@ -241,7 +172,10 @@ class _LoginScreenState extends State<LoginScreen> {
                             child: TextButton(
                               onPressed: state is AuthLoading
                                   ? null
-                                  : () => _showForgotPasswordDialog(context),
+                                  : () => Navigator.pushNamed(
+                                      context,
+                                      AppRouter.forgotPassword,
+                                    ),
                               style: TextButton.styleFrom(
                                 padding: EdgeInsets.zero,
                                 minimumSize: Size.zero,

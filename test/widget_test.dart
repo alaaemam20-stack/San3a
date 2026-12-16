@@ -14,6 +14,7 @@ import 'package:san_aa/features/auth/domain/usecase/login_use_case.dart';
 import 'package:san_aa/features/auth/domain/usecase/logout_use_case.dart';
 import 'package:san_aa/features/auth/domain/usecase/register_use_case.dart';
 import 'package:san_aa/features/auth/domain/usecase/reset_password_use_case.dart';
+import 'package:san_aa/features/auth/peresentation/view/screen/forgot_password_screen.dart';
 import 'package:san_aa/features/auth/peresentation/view/screen/login_screen.dart';
 import 'package:san_aa/features/auth/peresentation/view/screen/register_screen.dart';
 import 'package:san_aa/features/auth/peresentation/view_model/auth_cubit.dart';
@@ -407,4 +408,44 @@ void main() {
     expect(find.text('This email is already registered.'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets(
+    'ForgotPasswordScreen opens from LoginScreen and sends reset link',
+    (tester) async {
+      await tester.pumpWidget(
+        ScreenUtilInit(
+          designSize: const Size(402, 874),
+          builder: (_, _) => MaterialApp(
+            initialRoute: AppRouter.login,
+            onGenerateInitialRoutes: (_) => [
+              AppRouter.generateRoute(
+                const RouteSettings(name: AppRouter.login),
+              ),
+            ],
+            onGenerateRoute: AppRouter.generateRoute,
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.text('نسيت كلمة المرور؟'));
+      await tester.pumpAndSettle();
+
+      expect(find.byType(ForgotPasswordScreen), findsOneWidget);
+
+      await tester.enterText(find.byType(TextFormField), 'alaa@gmail.com');
+      final submitBtn = find.widgetWithText(
+        ElevatedButton,
+        'إرسال رابط إعادة التعيين',
+      );
+      await tester.ensureVisible(submitBtn);
+      await tester.pumpAndSettle();
+      await tester.tap(submitBtn);
+      await tester.pumpAndSettle();
+
+      expect(find.text('تم إرسال الرابط بنجاح!'), findsOneWidget);
+      expect(find.text('العودة لتسجيل الدخول'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    },
+  );
 }

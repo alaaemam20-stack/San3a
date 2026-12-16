@@ -1681,6 +1681,60 @@
       "acceptedAt": null,
       "completedAt": null,
       "cancelledAt": "2026-11-16T08:20:00+02:00"
+    },
+    {
+      "workerId": 28,
+      "workerName": "رامي نبيل",
+      "workerJob": "سباك",
+      "workerAvatar": "assets/images/workers/worker_1.jpg",
+      "categoryId": 1,
+      "serviceName": "خدمة السباكة",
+      "date": "2026-12-20",
+      "time": "01:00 م",
+      "price": 300,
+      "status": "pending",
+      "createdAt": "2026-12-16T16:52:57.958192",
+      "updatedAt": "2026-12-16T16:52:57.958192",
+      "acceptedAt": null,
+      "completedAt": null,
+      "cancelledAt": null,
+      "id": "cqnWjFSwUv4"
+    },
+    {
+      "workerId": 21,
+      "workerName": "زياد محمود",
+      "workerJob": "فني تكييف",
+      "workerAvatar": "assets/images/workers/worker_3.png",
+      "categoryId": null,
+      "serviceName": "خدمة فني تكييف",
+      "date": "2026-12-20",
+      "time": "11:00 ص",
+      "price": 450,
+      "status": "pending",
+      "createdAt": "2026-12-16T16:57:01.605234",
+      "updatedAt": "2026-12-16T16:57:01.605234",
+      "acceptedAt": null,
+      "completedAt": null,
+      "cancelledAt": null,
+      "id": "hDfW4LG88MI"
+    },
+    {
+      "workerId": 21,
+      "workerName": "زياد محمود",
+      "workerJob": "فني تكييف",
+      "workerAvatar": "assets/images/workers/worker_3.png",
+      "categoryId": null,
+      "serviceName": "خدمة فني تكييف",
+      "date": "2026-12-17",
+      "time": "09:00 ص",
+      "price": 450,
+      "status": "pending",
+      "createdAt": "2026-12-16T17:05:26.823148",
+      "updatedAt": "2026-12-16T17:05:26.823148",
+      "acceptedAt": null,
+      "completedAt": null,
+      "cancelledAt": null,
+      "id": "qouu3bvec3M"
     }
   ],
   "notifications": [
@@ -1725,8 +1779,31 @@
       "appointmentText": "25 نوفمبر 2026 - 11:00 ص",
       "isRead": true,
       "createdAt": "2026-11-21T12:00:00+02:00"
+    },
+    {
+      "title": "تم إنشاء الحجز",
+      "message": "تم استلام طلب حجزك مع زياد محمود، وهنبلغك أول ما يتم قبول الحجز.",
+      "type": "bookingCreated",
+      "bookingId": "qouu3bvec3M",
+      "workerId": 21,
+      "workerName": "زياد محمود",
+      "workerAvatar": "assets/images/workers/worker_3.png",
+      "actionLabel": "عرض الحجز",
+      "appointmentText": "17 ديسمبر 2026 - 09:00 ص",
+      "isRead": false,
+      "createdAt": "2026-12-16T17:05:26.823148",
+      "id": "5pmGRRC6ous"
     }
   ],
-  "reviews": [],
+  "reviews": [
+    {
+      "bookingId": "2",
+      "workerId": 1,
+      "rating": 5,
+      "comment": "hjdjd",
+      "createdAt": "2026-12-16T16:57:49.356738",
+      "id": "VlwV7WogWtQ"
+    }
+  ],
   "$schema": "./node_modules/json-server/schema.json"
 }

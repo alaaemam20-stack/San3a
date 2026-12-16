@@ -52,6 +52,8 @@ import 'package:san_aa/features/home/data/repo/home_repository_impl.dart'
 import 'package:san_aa/features/home/domain/repo/home_repository.dart' as _i813;
 import 'package:san_aa/features/home/presentation/view_model/home_cubit.dart'
     as _i771;
+import 'package:san_aa/features/home/presentation/view_model/offers_cubit.dart'
+    as _i916;
 import 'package:san_aa/features/notifications/data/data_sources/notifications_remote_data_source.dart'
     as _i103;
 import 'package:san_aa/features/notifications/data/data_sources/notifications_remote_data_source_impl.dart'
@@ -168,6 +170,9 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factory<_i355.ProfileCubit>(
       () => _i355.ProfileCubit(gh<_i197.ProfileRepository>()),
+    );
+    gh.factory<_i916.OffersCubit>(
+      () => _i916.OffersCubit(gh<_i1067.HomeRemoteDataSource>()),
     );
     gh.factory<_i629.OrdersCubit>(
       () => _i629.OrdersCubit(gh<_i374.OrdersRepository>()),

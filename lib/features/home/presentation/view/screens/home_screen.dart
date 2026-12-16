@@ -53,7 +53,7 @@ class HomeScreen extends StatelessWidget {
                     _PromoOfferBanner(
                       offer: activeOffer,
                       onCtaTap: () {
-                        context.read<AppSectionCubit>().changeTab(1);
+                        Navigator.pushNamed(context, AppRouter.offers);
                       },
                     ),
                     SizedBox(height: 22.h),
@@ -160,10 +160,14 @@ class _HomeHeader extends StatelessWidget {
 
     return Row(
       children: [
-        CircleAvatar(
-          radius: 22.r,
-          backgroundImage: const AssetImage(AppAssets.personalProfile),
-          backgroundColor: AppColors.creamSurface,
+        InkWell(
+          onTap: () => context.read<AppSectionCubit>().changeTab(3),
+          customBorder: const CircleBorder(),
+          child: CircleAvatar(
+            radius: 22.r,
+            backgroundImage: const AssetImage(AppAssets.personalProfile),
+            backgroundColor: AppColors.creamSurface,
+          ),
         ),
         SizedBox(width: 12.w),
         Expanded(
